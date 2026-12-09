@@ -12,25 +12,31 @@ def browser():
 
     logger.info("Starting browser setup")
 
-    driver = webdriver.Chrome()
+    options = webdriver.ChromeOptions()
+
+    # Run Chrome in headless mode when executing through Jenkins
+    if os.getenv("JENKINS_URL"):
+        options.add_argument("--headless=new")
+        options.add_argument("--disable-gpu")
+        options.add_argument("--window-size=1920,1080")
+
+    driver = webdriver.Chrome(options=options)
 
     logger.info("Chrome browser launched")
 
-    driver.get("http://127.0.0.1:8000")
+    try:
+        driver.get("http://127.0.0.1:8000")
+        logger.info("Vehicle Settings application opened")
 
-    logger.info("Vehicle Settings application opened")
+        driver.maximize_window()
+        logger.info("Browser window maximized")
 
-    driver.maximize_window()
+        yield driver
 
-    logger.info("Browser window maximized")
-
-    yield driver
-
-    logger.info("Closing browser")
-
-    driver.quit()
-
-    logger.info("Browser closed successfully")
+    finally:
+        logger.info("Closing browser")
+        driver.quit()
+        logger.info("Browser closed successfully")
 
 
 # Capture screenshot automatically when a test fails
@@ -45,23 +51,23 @@ def pytest_runtest_makereport(item, call):
         driver = item.funcargs.get("browser")
 
         if driver:
-
             screenshot_dir = os.path.join(
                 "reports", "screenshots"
             )
 
-            os.makedirs(screenshot_dir, exist_ok=True)
+            os.makedirs(
+                screenshot_dir,
+                exist_ok=True
+            )
 
             screenshot_path = os.path.join(
-                screenshot_dir, f"{item.name}.png"
+                screenshot_dir,
+                f"{item.name}.png"
             )
 
             driver.save_screenshot(screenshot_path)
 
-            logger.error(
-                f"Test failed: {item.name}"
-            )
-
+            logger.error(f"Test failed: {item.name}")
             logger.error(
                 f"Screenshot saved: {screenshot_path}"
             )

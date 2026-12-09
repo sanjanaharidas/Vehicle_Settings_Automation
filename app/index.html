@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vehicle Settings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Vehicle Settings</h1>
+        <p class="subtitle">Manage your vehicle preferences</p>
+
+        <div class="setting">
+            <div>
+                <h3>Traffic Sign Assist</h3>
+                <p>Enable traffic sign recognition</p>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox" id="tsa-toggle"
+                       data-testid="tsa-toggle">
+                <span class="slider"></span>
+            </label>
+
+        </div>
+
+        <div class="setting">
+            <div>
+                <h3>Rear Dome Light</h3>
+                <p>Control rear cabin lighting</p>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox" id="dome-toggle"
+                       data-testid="dome-toggle">
+                <span class="slider"></span>
+            </label>
+
+        </div>
+
+        <button id="save-button">Save Settings</button>
+
+        <p id="status-message"></p>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

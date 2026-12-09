@@ -1,0 +1,10 @@
+
+.venv/
+__pycache__/
+.pytest_cache/
+.idea/
+*.pyc
+
+logs/*.log
+reports/*.html
+reports/screenshots/*.png
